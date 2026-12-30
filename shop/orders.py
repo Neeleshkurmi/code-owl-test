@@ -41,3 +41,12 @@ def order_report(connection, orders) -> list[str]:
 def average_order(orders) -> int:
     """Return the average order value in cents."""
     return sum(order["total_cents"] for order in orders) // len(orders)
+
+
+def export_orders(orders, file_name: str) -> str:
+    """Write the orders to a file in the exports folder and return its path."""
+    path = "exports/" + file_name
+    with open(path, "w") as file:
+        for order in orders:
+            file.write(f"{order['id']},{order['total_cents']}\n")
+    return path
