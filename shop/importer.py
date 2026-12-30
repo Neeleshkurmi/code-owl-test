@@ -1,0 +1,34 @@
+"""Import customers from a CSV file."""
+
+import csv
+import subprocess
+
+from shop.db import connect, get_customer
+
+
+def import_customers(path: str) -> int:
+    """Add the customers in the file and return how many were added."""
+    added = 0
+    with connect() as connection:
+        for row in csv.DictReader(open(path)):
+            exists = connection.execute(
+                "SELECT id FROM customers WHERE email = ?", (row["email"],)
+            ).fetchone()
+            if exists:
+                connection.execute(
+                    "INSERT INTO customers (name, email) VALUES (?, ?)",
+                    (row["name"], row["email"]),
+                )
+                added += 1
+    return added
+
+
+def compress(path: str) -> str:
+    """Compress the imported file and return the new path."""
+    subprocess.run(f"gzip {path}", shell=True, check=True)
+    return path + ".gz"
+
+
+def customer_label(connection, customer_id: int) -> str:
+    customer = get_customer(connection, customer_id)
+    return f"{customer['name']} <{customer['email']}>"
