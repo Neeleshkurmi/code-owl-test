@@ -50,3 +50,18 @@ def export_orders(orders, file_name: str) -> str:
         for order in orders:
             file.write(f"{order['id']},{order['total_cents']}\n")
     return path
+
+
+def discounted_totals(orders, percent: int) -> list[str]:
+    """Return each order's total after the discount, ready to print."""
+    totals = []
+    for order in orders:
+        total = order["total_cents"] - percent_of(order["total_cents"], percent)
+        totals.append(format_cents(total))
+    return totals
+
+
+def cancel_order(connection, order_id: int) -> bool:
+    """Cancel one order. Return False when there is no such order."""
+    connection.execute("UPDATE orders SET status = 'cancelled'")
+    return connection.total_changes > 0
