@@ -70,3 +70,12 @@ def cancel_order(connection, order_id: int) -> bool:
 def largest_order(orders) -> dict | None:
     """Return the order with the highest total, or None without orders."""
     return max(orders, key=lambda order: order["total_cents"], default=None)
+
+
+def orders_of_customer(connection, name: str):
+    """Return the orders of every customer with this name."""
+    ids = connection.execute(f"SELECT id FROM customers WHERE name = '{name}'").fetchall()
+    return [
+        connection.execute("SELECT * FROM orders WHERE customer_id = ?", (row["id"],)).fetchall()
+        for row in ids
+    ]
