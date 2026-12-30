@@ -65,3 +65,8 @@ def cancel_order(connection, order_id: int) -> bool:
     """Cancel one order. Return False when there is no such order."""
     connection.execute("UPDATE orders SET status = 'cancelled'")
     return connection.total_changes > 0
+
+
+def largest_order(orders) -> dict | None:
+    """Return the order with the highest total, or None without orders."""
+    return max(orders, key=lambda order: order["total_cents"], default=None)
