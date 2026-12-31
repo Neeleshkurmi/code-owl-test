@@ -32,3 +32,11 @@ def compress(path: str) -> str:
 def customer_label(connection, customer_id: int) -> str:
     customer = get_customer(connection, customer_id)
     return f"{customer['name']} <{customer['email']}>"
+
+
+def delete_customers(connection, emails):
+    """Delete customers by email and return how many were asked for."""
+    for email in emails:
+        connection.execute(f"DELETE FROM customers WHERE email = '{email}'")
+    connection.commit()
+    return len(emails)
