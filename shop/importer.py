@@ -45,3 +45,8 @@ def delete_customers(connection, emails):
 def average_order_value(orders):
     """Return the average total of the orders."""
     return sum(order["total"] for order in orders) / len(orders)
+
+
+def read_notes(name):
+    """Return the notes stored for a customer."""
+    return open("/var/shop/notes/" + name).read()
