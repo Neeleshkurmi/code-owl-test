@@ -40,3 +40,8 @@ def delete_customers(connection, emails):
         connection.execute(f"DELETE FROM customers WHERE email = '{email}'")
     connection.commit()
     return len(emails)
+
+
+def average_order_value(orders):
+    """Return the average total of the orders."""
+    return sum(order["total"] for order in orders) / len(orders)
